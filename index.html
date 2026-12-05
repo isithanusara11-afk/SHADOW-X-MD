@@ -3,216 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHADOW X MD</title>
+<title>SHADOW X MD Dashboard</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
- font-family:Arial,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-body{
- background:#080812;
- color:white;
- min-height:100vh;
- padding:20px;
+body {
+    background: #080611;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:15px 0;
+.container {
+    max-width: 700px;
+    margin: auto;
 }
 
-.logo{
- font-size:23px;
- font-weight:bold;
- color:#a855f7;
+header {
+    text-align: center;
+    padding: 30px 10px;
 }
 
-.status{
- background:#10291d;
- color:#00ff88;
- padding:8px 13px;
- border-radius:20px;
- font-size:12px;
+header h1 {
+    color: #a855f7;
+    font-size: 30px;
 }
 
-.hero{
- margin-top:35px;
- padding:28px 20px;
- border:1px solid #56258b;
- border-radius:22px;
- background:linear-gradient(135deg,#211039,#101020);
- box-shadow:0 0 25px #7118aa33;
+header p {
+    color: #aaa;
+    margin-top: 10px;
 }
 
-.hero h1{
- font-size:28px;
- margin-bottom:12px;
+.card {
+    background: #151020;
+    border: 1px solid #35204f;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 18px;
 }
 
-.hero h1 span{
- color:#b75cff;
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
 }
 
-.hero p{
- color:#aaa;
- font-size:14px;
- line-height:1.6;
+.status {
+    color: #ff5252;
+    font-weight: bold;
 }
 
-.btn{
- display:block;
- background:#922cff;
- color:white;
- text-align:center;
- padding:13px;
- margin-top:20px;
- border-radius:12px;
- text-decoration:none;
- font-weight:bold;
- border:none;
- width:100%;
+button {
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 3px;
 }
 
-.title{
- margin:30px 0 15px;
- font-size:19px;
+.start {
+    background: #16a34a;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
+.stop {
+    background: #dc2626;
 }
 
-.card{
- background:#151523;
- border:1px solid #29243b;
- padding:20px 14px;
- border-radius:17px;
+.purple {
+    background: #9333ea;
 }
 
-.card .icon{
- font-size:26px;
- margin-bottom:12px;
+input {
+    width: 100%;
+    padding: 13px;
+    background: #080611;
+    border: 1px solid #633b89;
+    border-radius: 8px;
+    color: white;
+    margin: 8px 0;
 }
 
-.card h3{
- font-size:14px;
- margin-bottom:7px;
+#qr {
+    width: 220px;
+    max-width: 100%;
+    display: none;
+    margin: 15px auto;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
 }
 
-.card p{
- font-size:12px;
- color:#999;
+#logs {
+    background: #080611;
+    padding: 12px;
+    border-radius: 8px;
+    color: #aaa;
+    font-size: 13px;
+    min-height: 50px;
+    overflow-wrap: anywhere;
 }
 
-.panel{
- margin-top:25px;
- background:#151523;
- padding:20px;
- border-radius:17px;
- border:1px solid #29243b;
+.center {
+    text-align: center;
 }
 
-.panel button{
- margin-top:12px;
- padding:13px;
- width:100%;
- border:1px solid #7625ba;
- border-radius:10px;
- color:white;
- background:#241333;
-}
-
-footer{
- text-align:center;
- color:#666;
- font-size:12px;
- margin:35px 0 15px;
+.small {
+    color: #999;
+    font-size: 12px;
+    margin-top: 10px;
 }
 </style>
 </head>
 
 <body>
 
+<div class="container">
+
 <header>
- <div class="logo">🥷 SHADOW X MD</div>
- <div class="status">● OFFLINE</div>
+    <h1>🥷 SHADOW X MD</h1>
+    <p>WhatsApp Bot Control Panel</p>
 </header>
 
-<section class="hero">
- <h1>WELCOME TO <span>SHADOW X</span></h1>
- <p>
- Ultimate WhatsApp Automation System.
- Manage your bot through a premium dashboard.
- </p>
- <button class="btn" onclick="connect()">CONNECT BOT</button>
-</section>
+<div class="card">
+    <h2>🔐 Admin Access</h2>
 
-<h2 class="title">📊 Dashboard Overview</h2>
+    <input
+        type="password"
+        id="token"
+        placeholder="Enter ADMIN_TOKEN"
+    >
 
-<div class="grid">
+    <button class="purple" onclick="saveToken()">
+        Save Token
+    </button>
 
- <div class="card">
-  <div class="icon">🤖</div>
-  <h3>Bot Status</h3>
-  <p>Waiting for connection</p>
- </div>
+    <p class="small">
+        Token එක මේ Browser Session එක තුළ පමණක් තබාගනී.
+    </p>
+</div>
 
- <div class="card">
-  <div class="icon">⚡</div>
-  <h3>Commands</h3>
-  <p>Coming Soon</p>
- </div>
+<div class="card">
+    <h2>📡 Bot Status</h2>
 
- <div class="card">
-  <div class="icon">📱</div>
-  <h3>WhatsApp</h3>
-  <p>Not Connected</p>
- </div>
+    <p>
+        Status:
+        <span id="status" class="status">Checking...</span>
+    </p>
 
- <div class="card">
-  <div class="icon">👑</div>
-  <h3>Developer</h3>
-  <p>ISITH ANUSARA</p>
- </div>
+    <p id="uptime">Uptime: 0 seconds</p>
+
+    <div class="center">
+        <button class="start" onclick="startBot()">
+            ▶ START BOT
+        </button>
+
+        <button class="stop" onclick="stopBot()">
+            ■ STOP BOT
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📱 QR Login</h2>
+
+    <div class="center">
+        <button class="purple" onclick="getQR()">
+            Generate QR
+        </button>
+
+        <img id="qr" alt="WhatsApp QR">
+        <p id="qrMessage" class="small"></p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🔢 Pairing Code</h2>
+
+    <input
+        id="number"
+        type="tel"
+        placeholder="Phone number with country code"
+    >
+
+    <button class="purple" onclick="getPair()">
+        Generate Pairing Code
+    </button>
+
+    <h2 id="pairCode" class="center"></h2>
+</div>
+
+<div class="card">
+    <h2>📋 Bot Logs</h2>
+
+    <button class="purple" onclick="getLogs()">
+        Refresh Logs
+    </button>
+
+    <div id="logs">No logs available.</div>
+</div>
+
+<footer class="center small">
+    SHADOW X MD | Version 1.0.0
+    <br><br>
+    Developer: ISITH ANUSARA
+</footer>
 
 </div>
 
-<section class="panel">
- <h3>⚙️ Connection Manager</h3>
- <button onclick="qr()">QR Code Login</button>
- <button onclick="pair()">Pairing Code Login</button>
- <p id="message" style="color:#aaa;margin-top:15px;font-size:13px">
-  Backend connection required.
- </p>
-</section>
-
-<footer>
- SHADOW X MD © 2026<br>
- DEVELOPED BY ISITH ANUSARA
-</footer>
-
 <script>
-function connect(){
- alert("WhatsApp backend connection will be added soon!");
+
+const tokenInput = document.getElementById("token");
+
+function saveToken() {
+    const value = tokenInput.value.trim();
+
+    if (!value) {
+        alert("Enter ADMIN_TOKEN");
+        return;
+    }
+
+    sessionStorage.setItem("shadowToken", value);
+    tokenInput.value = "";
+
+    alert("Token saved for this session!");
 }
 
-function qr(){
- document.getElementById("message").innerText =
- "QR Login: Backend connection required.";
+function getToken() {
+    return sessionStorage.getItem("shadowToken") || "";
 }
 
-function pair(){
- document.getElementById("message").innerText =
- "Pairing Login: Backend connection required.";
+async function api(url, method = "GET", data = null) {
+
+    const headers = {
+        "Content-Type": "application/json",
+        "x-admin-token": getToken()
+    };
+
+    const options = {
+        method,
+        headers
+    };
+
+    if (data) {
+        options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(url, options);
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Request failed");
+    }
+
+    return result;
 }
+
+async function refreshStatus() {
+
+    try {
+
+        const data = await api("/api/status");
+
+        const status = document.getElementById("status");
+
+        status.textContent = data.status.toUpperCase();
+
+        status.style.color =
+            data.status === "online"
+            ? "#22c55e"
+            : "#ff5252";
+
+        document.getElementById("uptime").textContent =
+            "Uptime: " + data.uptime + " seconds";
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            "Connection Error";
+    }
+
+}
+
+async function startBot() {
+
+    try {
+        const data = await api("/api/start", "POST");
+        alert(data.message);
+        refreshStatus();
+    } catch (error) {
+        alert(error.message);
+    }
+
+}
+
+async function stopBot() {
+
+    try {
+        const data = await api("/api/stop", "POST");
+        alert(data.message);
+        refreshStatus();
+    } catch (error) {
+        alert(error.message);
+    }
+
+}
+
+async function getQR() {
+
+    try {
+
+        document.getElementById("qrMessage").textContent =
+            "Loading QR...";
+
+        const data = await api("/api/qr");
+
+        if (!data.success) {
+            throw new Error(data.message);
+        }
+
+        const qr = document.getElementById("qr");
+
+        qr.src = data.qr;
+        qr.style.display = "block";
+
+        document.getElementById("qrMessage").textContent =
+            "Scan using WhatsApp Linked Devices.";
+
+    } catch (error) {
+
+        document.getElementById("qrMessage").textContent =
+            error.message;
+
+    }
+
+}
+
+async function getPair() {
+
+    const number =
+        document.getElementById("number").value.trim();
+
+    if (!number) {
+        alert("Enter phone number");
+        return;
+    }
+
+    try {
+
+        document.getElementById("pairCode").textContent =
+            "Generating...";
+
+        const data = await api(
+            "/api/pair",
+            "POST",
+            { number }
+        );
+
+        document.getElementById("pairCode").textContent =
+            data.code;
+
+    } catch (error) {
+
+        document.getElementById("pairCode").textContent =
+            error.message;
+
+    }
+
+}
+
+async function getLogs() {
+
+    try {
+
+        const data = await api("/api/logs");
+
+        document.getElementById("logs").innerHTML =
+            data.map(item =>
+                `<p>${escapeHTML(item.time)} - ${escapeHTML(item.message)}</p>`
+            ).join("");
+
+    } catch (error) {
+
+        document.getElementById("logs").textContent =
+            error.message;
+
+    }
+
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+refreshStatus();
+
+setInterval(refreshStatus, 5000);
+
 </script>
 
 </body>
