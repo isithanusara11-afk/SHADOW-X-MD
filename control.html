@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW X MD - Control Panel</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#080812;
+color:white;
+padding:20px;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:21px;
+font-weight:bold;
+color:#b65aff;
+}
+
+.back{
+color:white;
+text-decoration:none;
+background:#241333;
+padding:10px 15px;
+border-radius:10px;
+}
+
+h1{
+font-size:27px;
+margin-bottom:8px;
+}
+
+.sub{
+color:#888;
+font-size:13px;
+}
+
+.status{
+margin-top:22px;
+background:#151523;
+padding:20px;
+border-radius:17px;
+border:1px solid #39204f;
+}
+
+.status h2{
+font-size:18px;
+margin-bottom:12px;
+}
+
+.indicator{
+color:#ff5757;
+font-weight:bold;
+font-size:14px;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+
+button{
+padding:14px;
+border:0;
+border-radius:11px;
+color:white;
+font-weight:bold;
+background:linear-gradient(90deg,#7024bd,#a83cff);
+}
+
+.stop{
+background:linear-gradient(90deg,#a51e39,#ed3859);
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-top:20px;
+}
+
+.card{
+background:#151523;
+padding:20px 14px;
+border-radius:16px;
+border:1px solid #30213f;
+}
+
+.icon{
+font-size:25px;
+margin-bottom:12px;
+}
+
+.card h3{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.card p{
+font-size:13px;
+color:#aaa;
+}
+
+.section{
+margin-top:28px;
+font-size:19px;
+}
+
+.logs{
+margin-top:15px;
+background:#05050c;
+padding:17px;
+border:1px solid #29213b;
+border-radius:13px;
+color:#00ff99;
+font-size:12px;
+line-height:2;
+min-height:100px;
+}
+
+.menu{
+margin-top:20px;
+display:grid;
+gap:10px;
+}
+
+.menu button{
+background:#191326;
+border:1px solid #64249c;
+text-align:left;
+}
+
+footer{
+text-align:center;
+margin-top:40px;
+color:#666;
+font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🥷 SHADOW X MD</div>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<h1>Control Panel</h1>
+<p class="sub">Manage your WhatsApp bot system.</p>
+
+<div class="status">
+
+<h2>🤖 Bot System Status</h2>
+
+<p class="indicator" id="botStatus">
+● OFFLINE
+</p>
+
+<div class="buttons">
+<button onclick="startBot()">▶ START BOT</button>
+<button class="stop" onclick="stopBot()">■ STOP BOT</button>
+</div>
+
+</div>
+
+<h2 class="section">📊 System Overview</h2>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Bot Speed</h3>
+<p id="speed">-- ms</p>
+</div>
+
+<div class="card">
+<div class="icon">📜</div>
+<h3>Commands</h3>
+<p>Coming Soon</p>
+</div>
+
+<div class="card">
+<div class="icon">⏱️</div>
+<h3>Uptime</h3>
+<p id="uptime">00:00:00</p>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>WhatsApp</h3>
+<p id="whatsapp">Disconnected</p>
+</div>
+
+</div>
+
+<h2 class="section">⚙️ Management</h2>
+
+<div class="menu">
+
+<button onclick="showMessage('Settings module coming soon')">
+⚙️ Bot Settings
+</button>
+
+<button onclick="showMessage('Plugin manager coming soon')">
+🔌 Plugin Manager
+</button>
+
+<button onclick="showMessage('Owner panel coming soon')">
+👑 Owner Panel
+</button>
+
+<button onclick="showMessage('Command manager coming soon')">
+📚 Commands Manager
+</button>
+
+</div>
+
+<h2 class="section">📜 Activity Logs</h2>
+
+<div class="logs" id="logs">
+[ SYSTEM ] SHADOW X MD Dashboard Loaded.<br>
+[ SYSTEM ] Waiting for backend connection...
+</div>
+
+<footer>
+SHADOW X MD © 2026<br>
+DEVELOPED BY ISITH ANUSARA
+</footer>
+
+<script>
+
+let online=false;
+let seconds=0;
+let timer=null;
+
+function addLog(text){
+
+let logs=document.getElementById("logs");
+
+logs.innerHTML += "<br>[ SYSTEM ] "+text;
+
+logs.scrollTop=logs.scrollHeight;
+
+}
+
+function startBot(){
+
+if(online)return;
+
+online=true;
+
+document.getElementById("botStatus").innerText="● ONLINE";
+document.getElementById("botStatus").style.color="#00ff88";
+
+document.getElementById("whatsapp").innerText="Backend Required";
+
+document.getElementById("speed").innerText="Demo";
+
+addLog("Start requested. Backend connection required.");
+
+timer=setInterval(()=>{
+
+seconds++;
+
+let h=String(Math.floor(seconds/3600)).padStart(2,"0");
+let m=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+let s=String(seconds%60).padStart(2,"0");
+
+document.getElementById("uptime").innerText=h+":"+m+":"+s;
+
+},1000);
+
+}
+
+function stopBot(){
+
+online=false;
+
+clearInterval(timer);
+
+document.getElementById("botStatus").innerText="● OFFLINE";
+document.getElementById("botStatus").style.color="#ff5757";
+
+document.getElementById("whatsapp").innerText="Disconnected";
+
+addLog("Stop requested.");
+
+}
+
+function showMessage(message){
+alert(message);
+}
+
+</script>
+
+</body>
+</html>

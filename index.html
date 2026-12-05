@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW X MD</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+body{
+ background:#080812;
+ color:white;
+ min-height:100vh;
+ padding:20px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 0;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#a855f7;
+}
+
+.status{
+ background:#10291d;
+ color:#00ff88;
+ padding:8px 13px;
+ border-radius:20px;
+ font-size:12px;
+}
+
+.hero{
+ margin-top:35px;
+ padding:28px 20px;
+ border:1px solid #56258b;
+ border-radius:22px;
+ background:linear-gradient(135deg,#211039,#101020);
+ box-shadow:0 0 25px #7118aa33;
+}
+
+.hero h1{
+ font-size:28px;
+ margin-bottom:12px;
+}
+
+.hero h1 span{
+ color:#b75cff;
+}
+
+.hero p{
+ color:#aaa;
+ font-size:14px;
+ line-height:1.6;
+}
+
+.btn{
+ display:block;
+ background:#922cff;
+ color:white;
+ text-align:center;
+ padding:13px;
+ margin-top:20px;
+ border-radius:12px;
+ text-decoration:none;
+ font-weight:bold;
+ border:none;
+ width:100%;
+}
+
+.title{
+ margin:30px 0 15px;
+ font-size:19px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+
+.card{
+ background:#151523;
+ border:1px solid #29243b;
+ padding:20px 14px;
+ border-radius:17px;
+}
+
+.card .icon{
+ font-size:26px;
+ margin-bottom:12px;
+}
+
+.card h3{
+ font-size:14px;
+ margin-bottom:7px;
+}
+
+.card p{
+ font-size:12px;
+ color:#999;
+}
+
+.panel{
+ margin-top:25px;
+ background:#151523;
+ padding:20px;
+ border-radius:17px;
+ border:1px solid #29243b;
+}
+
+.panel button{
+ margin-top:12px;
+ padding:13px;
+ width:100%;
+ border:1px solid #7625ba;
+ border-radius:10px;
+ color:white;
+ background:#241333;
+}
+
+footer{
+ text-align:center;
+ color:#666;
+ font-size:12px;
+ margin:35px 0 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🥷 SHADOW X MD</div>
+ <div class="status">● OFFLINE</div>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO <span>SHADOW X</span></h1>
+ <p>
+ Ultimate WhatsApp Automation System.
+ Manage your bot through a premium dashboard.
+ </p>
+ <button class="btn" onclick="connect()">CONNECT BOT</button>
+</section>
+
+<h2 class="title">📊 Dashboard Overview</h2>
+
+<div class="grid">
+
+ <div class="card">
+  <div class="icon">🤖</div>
+  <h3>Bot Status</h3>
+  <p>Waiting for connection</p>
+ </div>
+
+ <div class="card">
+  <div class="icon">⚡</div>
+  <h3>Commands</h3>
+  <p>Coming Soon</p>
+ </div>
+
+ <div class="card">
+  <div class="icon">📱</div>
+  <h3>WhatsApp</h3>
+  <p>Not Connected</p>
+ </div>
+
+ <div class="card">
+  <div class="icon">👑</div>
+  <h3>Developer</h3>
+  <p>ISITH ANUSARA</p>
+ </div>
+
+</div>
+
+<section class="panel">
+ <h3>⚙️ Connection Manager</h3>
+ <button onclick="qr()">QR Code Login</button>
+ <button onclick="pair()">Pairing Code Login</button>
+ <p id="message" style="color:#aaa;margin-top:15px;font-size:13px">
+  Backend connection required.
+ </p>
+</section>
+
+<footer>
+ SHADOW X MD © 2026<br>
+ DEVELOPED BY ISITH ANUSARA
+</footer>
+
+<script>
+function connect(){
+ alert("WhatsApp backend connection will be added soon!");
+}
+
+function qr(){
+ document.getElementById("message").innerText =
+ "QR Login: Backend connection required.";
+}
+
+function pair(){
+ document.getElementById("message").innerText =
+ "Pairing Login: Backend connection required.";
+}
+</script>
+
+</body>
+</html>
