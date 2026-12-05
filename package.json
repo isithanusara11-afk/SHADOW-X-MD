@@ -6,12 +6,13 @@
   "scripts": {
     "start": "node server.js"
   },
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
-    "@whiskeysockets/baileys": "latest",
-    "express": "latest",
-    "cors": "latest",
-    "pino": "latest",
-    "qrcode": "latest",
-    "dotenv": "latest"
+    "@whiskeysockets/baileys": "6.7.24",
+    "express": "5.1.0",
+    "pino": "9.6.0",
+    "qrcode": "1.5.4"
   }
 }
