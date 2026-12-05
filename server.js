@@ -11,8 +11,17 @@ const PORT = process.env.PORT || 3000;
 app.disable("x-powered-by");
 
 app.use(express.json({ limit: "10kb" }));
-app.use(express.static(__dirname));
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 
+app.get("/connect.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "connect.html"));
+});
+
+app.get("/control.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "control.html"));
+});
 let startedAt = null;
 let logs = [];
 
