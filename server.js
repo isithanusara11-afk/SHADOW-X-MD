@@ -6,8 +6,7 @@ const path = require("path");
 const bot = require("./bot");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-
+const PORT = process.env.SERVER_PORT || process.env.PORT || 3000;
 app.disable("x-powered-by");
 
 app.use(express.json({ limit: "10kb" }));
